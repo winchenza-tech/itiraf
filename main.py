@@ -117,7 +117,7 @@ async def itiraf_start(update: Update, context: ContextTypes.DEFAULT_TYPE):
             return ConversationHandler.END
 
     await update.message.reply_text(
-        "🤫 **İtiraf Modu**\n\n"
+        "🤫 İtiraf Modu\n\n"
         "Önce bu itiraf için bir **Rumuz (Takma Ad)** belirle:\n"
         "(İptal için /iptal yaz)"
     )
@@ -131,7 +131,7 @@ async def receive_rumuz(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     context.user_data['rumuz'] = rumuz
     await update.message.reply_text(
-        f"✅ Rumuz: **{rumuz}**\n\n"
+        f"✅ Rumuz: {rumuz}\n\n"
         "Şimdi itirafını yaz gönder. (Küfür filtresi devrede!)",
         parse_mode='Markdown'
     )
@@ -148,9 +148,9 @@ async def receive_itiraf(update: Update, context: ContextTypes.DEFAULT_TYPE):
     # Gruba Gönder
     try:
         group_msg = (
-            f"📢 **YENİ İTİRAF**\n\n"
-            f"🎭 **Rumuz:** {rumuz}\n"
-            f"💬 **İtiraf:**\n{clean_text}\n"
+            f"📢 YENİ İTİRAF\n\n"
+            f"🎭 Rumuz: {rumuz}\n"
+            f"💬 İtiraf:\n{clean_text}\n"
         )
         await context.bot.send_message(chat_id=AUTHORIZED_GROUP_ID, text=group_msg)
         
