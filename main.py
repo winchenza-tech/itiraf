@@ -34,23 +34,21 @@ nest_asyncio.apply()
 
 TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN")
 
-# GRUP VE ADMIN ID'LERİ (Bunları mutlaka güncelle)
-# Botun bu grupta ADMIN olması gerekir (üye listesini görmek için)
-AUTHORIZED_GROUP_ID = int(os.environ.get("GROUP_ID", "-100xxxxxxx")) 
-ADMIN_ID = int(os.environ.get("ADMIN_ID", "123456789")) 
 
-# --- 3. MANUEL KÜFÜR LİSTESİ ---
-# Buraya istediğin kelimeleri ekleyebilirsin. Küçük harfle yaz.
+AUTHORIZED_GROUP_ID = int(os.environ.get("GROUP_ID", "-1003297262036")) 
+ADMIN_ID = int(os.environ.get("ADMIN_ID", "7495125802")) 
+
+
 YASAKLI_KELIMELER = [
     "mk", "aq", "amk", "oç", "piç", "yavşak", "siktir", 
     "sik", "yarrak", "kaşar", "orospu", "göt", "amcık", 
     "aptal", "gerizekalı", "salak", "mal"
 ]
 
-# Durumlar
+
 RUMUZ_BEKLE, ITIRAF_BEKLE = range(2)
 
-# Hafıza
+
 last_usage = {}   # {user_id: datetime}
 confession_logs = [] # Admin logları
 
@@ -91,8 +89,6 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if update.effective_chat.type != "private":
         return
     await update.message.reply_text(
-        "👋 **İtiraf Botuna Hoş Geldin!**\n\n"
-        "Sadece grup üyeleri itiraf gönderebilir.\n"
         "Başlamak için: /itiraf yaz.",
         parse_mode='Markdown'
     )
